@@ -1,0 +1,30 @@
+created:
+    - database/factories/BuildingFactory.php
+    - database/factories/BlockFactory.php
+    - database/factories/PaymentFactory.php
+    - database/factories/CustomerFactory.php
+    - database/factories/EmployeeDetailFactory.php
+    - database/factories/WagesPaymentFactory.php
+    - database/factories/ExpenseFactory.php
+    - database/migrations/2025_10_08_093608_create_buildings_table.php
+    - database/migrations/2025_10_08_093609_create_blocks_table.php
+    - database/migrations/2025_10_08_093610_create_payments_table.php
+    - database/migrations/2025_10_08_093611_create_customers_table.php
+    - database/migrations/2025_10_08_093612_create_employee_details_table.php
+    - database/migrations/2025_10_08_093613_create_wages_payments_table.php
+    - database/migrations/2025_10_08_093614_create_expenses_table.php
+    - app/Models/Building.php
+    - app/Models/Block.php
+    - app/Models/Payment.php
+    - app/Models/Customer.php
+    - app/Models/EmployeeDetail.php
+    - app/Models/WagesPayment.php
+    - app/Models/Expense.php
+models:
+    Building: { name: string, address: 'string nullable', description: 'text nullable', relationships: { hasMany: Block, belongsTo: User } }
+    Block: { status: 'boolean default:true', property_type: 'enum:apartment,shop,basement,rooftop', deal_type: 'enum:rental,sale,mortgage', unique_id: 'string unique', floor: 'string nullable', owner_name: 'string nullable', price: 'decimal:12,2 nullable', rent: 'decimal:12,2 nullable', rooms: 'integer nullable', area: 'decimal:10,2 nullable', description: 'text nullable', relationships: { belongsTo: 'Building, Customer', hasMany: Payment } }
+    Payment: { date: date, status: 'enum:paid,unpaid', type: 'enum:cash,bank,cheque', document: 'json nullable', amount: 'decimal:12,2', relationships: { belongsTo: 'Block, User, Customer' } }
+    Customer: { name: string, email: 'string unique', password: string, nid: 'string nullable', phone: 'string nullable', secondary_phone: 'string nullable', profile: 'string nullable', nid_file: 'string nullable', document: 'json nullable', relationships: { hasMany: 'Block, Payment' } }
+    EmployeeDetail: { salary: 'decimal:12,2 nullable', nid: 'string nullable', phone: 'string nullable', secondary_phone: 'string nullable', profile: 'string nullable', nid_file: 'string nullable', document: 'json nullable', relationships: { belongsTo: User } }
+    WagesPayment: { month: date, status: 'enum:paid,unpaid', type: 'enum:cash,bank,cheque', document: 'json nullable', amount: 'decimal:12,2', relationships: { belongsTo: User } }
+    Expense: { amount: 'decimal:12,2', title: string, description: 'text nullable', status: 'enum:paid,unpaid', type: 'enum:cash,bank,cheque', document: 'json nullable', relationships: { belongsTo: 'User, Building' } }

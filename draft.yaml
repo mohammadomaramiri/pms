@@ -1,0 +1,90 @@
+models:
+
+  Building:
+    name: string
+    address: string nullable
+    description: text nullable
+
+    relationships:
+      hasMany: Block
+      belongsTo: User   # Manager or admin who created/owns this building
+
+
+  Block:
+    status: boolean default:true
+    property_type: enum:apartment,shop,basement,rooftop
+    deal_type: enum:rental,sale,mortgage
+    unique_id: string unique
+    floor: string nullable
+    owner_name: string nullable
+    price: decimal:12,2 nullable
+    rent: decimal:12,2 nullable
+    rooms: integer nullable
+    area: decimal:10,2 nullable
+    description: text nullable
+
+    relationships:
+      belongsTo: Building, Customer
+      hasMany: Payment
+
+
+  Payment:
+    date: date
+    status: enum:paid,unpaid
+    type: enum:cash,bank,cheque
+    document: json nullable
+    amount: decimal:12,2
+
+    relationships:
+      belongsTo: Block, User, Customer
+
+
+  Customer:
+    name: string
+    email: string unique
+    password: string
+    nid: string nullable
+    phone: string nullable
+    secondary_phone: string nullable
+    profile: string nullable
+    nid_file: string nullable
+    document: json nullable
+
+    relationships:
+      hasMany: Block, Payment
+
+
+  EmployeeDetail:
+    salary: decimal:12,2 nullable
+    nid: string nullable
+    phone: string nullable
+    secondary_phone: string nullable
+    profile: string nullable
+    nid_file: string nullable
+    document: json nullable
+
+    relationships:
+      belongsTo: User
+
+
+  WagesPayment:
+    month: date
+    status: enum:paid,unpaid
+    type: enum:cash,bank,cheque
+    document: json nullable
+    amount: decimal:12,2
+
+    relationships:
+      belongsTo: User
+
+
+  Expense:
+    amount: decimal:12,2
+    title: string
+    description: text nullable
+    status: enum:paid,unpaid
+    type: enum:cash,bank,cheque
+    document: json nullable
+
+    relationships:
+      belongsTo: User, Building
